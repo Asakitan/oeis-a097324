@@ -21,3 +21,9 @@ assert H[3] == 44 and lower == Fraction(2428316865486934869955282391156191,
                                         4831757965226067235548923351156191)
 assert lower > Fraction(1, 2)
 print("Certified lower density:", lower)
+
+from math import gcd
+initial = [n for n in range(1, 81) if gcd(H[n], fac[n]//(fac[n] & -fac[n])) > 1]
+assert initial[0] == 14 and initial[-2:] == [73, 80]
+assert [r for r in range(11) if H[r] % 11 == 0] == [3, 7]
+print("First index: 14; sharp gap: 73 to 80; cyclic gaps mod 11: 4 and 7.")
